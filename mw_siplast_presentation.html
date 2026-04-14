@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D-Seven × McDonald & Wetle | Siplast Partnership Review 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f6fa;
+    --surface2: #e8ecf4;
+    --border: #d4d9e8;
+    --text: #1a2236;
+    --muted: #5e6a85;
+    --blue: #1B5FAD;
+    --blue-light: #EAF1FB;
+    --blue-mid: #3A7AC8;
+    --gray: #4A5568;
+    --gray-light: #EEF0F5;
+    --orange: #D95828;
+    --orange-light: #FEF0EB;
+    --green: #2A7A50;
+    --green-light: #E8F5EE;
+    --radius: 14px;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --shadow: 0 2px 12px rgba(27,95,173,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); height: 100vh; overflow: hidden; cursor: none; }
+  body.cursor-visible { cursor: default; }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 46px;
+    background: #fff; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; z-index: 200;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .topbar-brand { font-family: var(--serif); font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); }
+  .topbar-section { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; padding-top: 46px; }
+  .slide {
+    position: absolute; inset: 0; top: 46px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 32px 56px 48px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    transform: translateX(36px);
+  }
+  .slide.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+  .slide.exit { opacity: 0; transform: translateX(-36px); pointer-events: none; }
+
+  .bg-white { background: #fff; }
+  .bg-blue-tint { background: linear-gradient(140deg, #EAF1FB 0%, #ffffff 55%); border-left: 4px solid var(--blue); }
+  .bg-hero { background: linear-gradient(135deg, var(--blue) 0%, #0e3d78 100%); }
+  .bg-mop-hero { background: linear-gradient(135deg, #1B5FAD 0%, #0c3060 100%); }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 13px;
+    border-radius: 100px; margin-bottom: 18px;
+  }
+  .label-blue { background: var(--blue-light); color: var(--blue); border: 1px solid rgba(27,95,173,0.22); }
+  .label-orange { background: var(--orange-light); color: var(--orange); border: 1px solid rgba(217,88,40,0.22); }
+  .label-gray { background: var(--gray-light); color: var(--gray); border: 1px solid rgba(74,85,104,0.22); }
+  .label-green { background: var(--green-light); color: var(--green); border: 1px solid rgba(42,122,80,0.22); }
+  .label-white { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.3); }
+
+  h1 { font-family: var(--serif); font-size: clamp(2.4rem,4.8vw,4rem); color: var(--text); line-height: 1.1; text-align: center; max-width: 860px; }
+  h1.on-dark { color: #fff; }
+  h2 { font-family: var(--serif); font-size: clamp(1.6rem,2.8vw,2.6rem); color: var(--text); line-height: 1.15; text-align: center; max-width: 800px; }
+  h2.on-dark { color: #fff; }
+  h3 { font-family: var(--sans); font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+  .subtext { font-size: 0.95rem; color: var(--muted); text-align: center; max-width: 560px; line-height: 1.65; margin-top: 12px; }
+  .subtext.on-dark { color: rgba(255,255,255,0.72); }
+  em { font-style: italic; color: var(--blue); }
+  strong { color: var(--text); font-weight: 600; }
+
+  .divider { width: 42px; height: 3px; margin: 14px auto; border-radius: 2px; }
+  .div-blue { background: var(--blue); }
+  .div-orange { background: var(--orange); }
+  .div-white { background: rgba(255,255,255,0.5); }
+  .div-gray { background: var(--gray); }
+
+  .center-col { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 1060px; width: 100%; }
+  .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 960px; }
+  .triple-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; width: 100%; max-width: 1040px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+  .card.blue-top { border-top: 3px solid var(--blue); }
+  .card.orange-top { border-top: 3px solid var(--orange); }
+  .card.gray-top { border-top: 3px solid var(--gray); }
+  .card.green-top { border-top: 3px solid var(--green); }
+  .card .icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+  .card p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+  .card h3 { font-size: 0.88rem; }
+
+  /* WARRANTY TABLE */
+  .warranty-table { width: 100%; max-width: 820px; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .warranty-table th { background: var(--surface2); font-size: 0.69rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .warranty-table td { padding: 11px 14px; font-size: 0.83rem; color: var(--text); border-bottom: 1px solid var(--border); background: #fff; vertical-align: middle; }
+  .warranty-table tr:last-child td { border-bottom: none; }
+  .warranty-table tr:hover td { background: var(--surface); }
+  .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+  .pill-green { background: var(--green-light); color: var(--green); }
+  .pill-yellow { background: #FFF8E6; color: #8B5E0A; }
+  .pill-red { background: #FEF0EE; color: #9B2C1A; }
+  .pill-blue { background: var(--blue-light); color: var(--blue); }
+
+  /* FLOW */
+  .flow { display: flex; align-items: stretch; width: 100%; max-width: 960px; }
+  .flow-step { flex: 1; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--blue); border-radius: var(--radius); padding: 15px 11px; text-align: center; box-shadow: var(--shadow); }
+  .flow-step .step-num { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; }
+  .flow-step .step-label { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .flow-step p { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+  .flow-step .sub { font-size: 0.68rem; color: var(--muted); font-style: italic; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .flow-arrow { font-size: 1.1rem; color: var(--blue); padding: 0 5px; flex-shrink: 0; align-self: center; }
+
+  /* MOP OPTION CARDS */
+  .mop-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; width: 100%; max-width: 1060px; }
+  .mop-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); text-align: left; }
+  .mop-card .mop-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; }
+  .mop-card h3 { font-size: 0.86rem; color: var(--text); margin-bottom: 8px; line-height: 1.3; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+  .mop-card .eligible { font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .mop-card ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .mop-card li { font-size: 0.73rem; color: var(--muted); line-height: 1.45; padding-left: 12px; position: relative; }
+  .mop-card li::before { content: '·'; position: absolute; left: 2px; font-size: 0.9rem; color: var(--blue); line-height: 1.3; }
+  .mop-card .caveat { font-size: 0.69rem; color: var(--orange); font-style: italic; margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(217,88,40,0.25); display: flex; align-items: flex-start; gap: 4px; }
+
+  /* WARRANTY COVERAGE TABLE */
+  .coverage-table { width: 100%; max-width: 820px; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .coverage-table th { background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+  .coverage-table td { padding: 11px 14px; font-size: 0.83rem; color: var(--text); border-bottom: 1px solid var(--border); background: #fff; }
+  .coverage-table tr:last-child td { border-bottom: none; }
+  .coverage-table tr:hover td { background: var(--surface); }
+  .yr-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 2px 10px; border-radius: 100px; }
+  .yr-10 { background: var(--blue-light); color: var(--blue); }
+  .yr-20 { background: var(--green-light); color: var(--green); }
+  .yr-recover { background: var(--orange-light); color: var(--orange); }
+
+  /* TEXT BLOCKS */
+  .text-block { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .text-block.blue-top { border-top: 3px solid var(--blue); }
+  .text-block.orange-top { border-top: 3px solid var(--orange); }
+  .text-block h3 { font-size: 0.9rem; margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+  .text-block ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .text-block li { font-size: 0.79rem; color: var(--muted); line-height: 1.5; padding-left: 14px; position: relative; }
+  .text-block li::before { content: '→'; position: absolute; left: 0; font-size: 0.72rem; color: var(--blue); }
+
+  /* CALLOUT BOXES */
+  .callout { border-radius: 11px; padding: 13px 17px; display: flex; align-items: flex-start; gap: 10px; width: 100%; }
+  .callout.blue { background: var(--blue-light); border: 1px solid rgba(27,95,173,0.18); border-left: 4px solid var(--blue); }
+  .callout.orange { background: var(--orange-light); border: 1px solid rgba(217,88,40,0.18); border-left: 4px solid var(--orange); }
+  .callout.gray { background: var(--gray-light); border: 1px solid rgba(74,85,104,0.18); border-left: 4px solid var(--gray); }
+  .callout .ci { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .callout h3 { font-size: 0.85rem; margin-bottom: 2px; }
+  .callout p { font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
+
+  /* LIST ROWS */
+  .list-rows { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 8px; }
+  .list-row { display: flex; align-items: flex-start; gap: 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 12px 15px; box-shadow: var(--shadow); }
+  .list-row .ico { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .list-row .body h3 { font-size: 0.88rem; margin-bottom: 2px; }
+  .list-row .body p { font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
+
+  /* HERO ELEMENTS */
+  .hero-logo { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 28px; }
+  .hero-badge { margin-top: 24px; display: flex; align-items: center; gap: 20px; }
+  .hero-badge-item { font-size: 0.74rem; color: var(--muted); text-align: center; }
+  .hero-badge-item strong { display: block; font-size: 1rem; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+  .hb-divider { width: 1px; height: 32px; background: var(--border); }
+
+  /* PRICE TAGS */
+  .price-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; padding: 3px 11px; border-radius: 100px; background: var(--blue-light); color: var(--blue); border: 1px solid rgba(27,95,173,0.22); }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 14px; }
+  .tag { font-size: 0.73rem; font-weight: 500; padding: 3px 11px; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+
+  /* CTA BOX */
+  .cta-box { background: var(--blue); border-radius: 18px; padding: 30px 42px; text-align: center; max-width: 720px; width: 100%; box-shadow: 0 6px 28px rgba(27,95,173,0.22); }
+  .cta-triple { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; width: 100%; max-width: 620px; margin: 18px auto 0; }
+  .cta-stat { display: flex; flex-direction: column; align-items: center; padding: 18px 12px; background: rgba(255,255,255,0.12); border-radius: 11px; border: 1px solid rgba(255,255,255,0.18); }
+  .cta-num { font-family: var(--serif); font-size: 1.9rem; color: #fff; line-height: 1; font-style: italic; margin-bottom: 6px; }
+  .cta-lbl { font-size: 0.69rem; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+
+  /* SECTION HERO */
+  .section-hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .section-icon { font-size: 3.2rem; margin-bottom: 14px; display: block; }
+
+  /* PROGRESS */
+  .progress { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; z-index: 100; }
+  .progress-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all 0.3s; cursor: pointer; }
+  .progress-dot.active { background: var(--orange); width: 20px; border-radius: 3px; }
+  .slide-num { position: fixed; bottom: 18px; right: 34px; font-size: 0.67rem; color: var(--muted); font-weight: 500; letter-spacing: 0.08em; z-index: 100; }
+
+  /* MOISTURE SCAN NOTE */
+  .moisture-note { background: #FFF8E6; border: 1px solid rgba(200,134,10,0.22); border-left: 4px solid #C8860A; border-radius: 10px; padding: 10px 14px; display: flex; align-items: flex-start; gap: 9px; width: 100%; max-width: 820px; margin-top: 14px; }
+  .moisture-note p { font-size: 0.75rem; color: #6B4A0A; line-height: 1.5; }
+
+  /* STAGE FLOW - used on MOP qualification slide */
+  .stage-flow { display: flex; align-items: stretch; gap: 0; width: 100%; max-width: 860px; }
+  .stage { flex: 1; border-radius: 12px; padding: 18px 16px; text-align: center; }
+  .stage-1 { background: var(--blue-light); border: 1px solid rgba(27,95,173,0.18); }
+  .stage-2 { background: #EAF3FB; border: 1px solid rgba(27,95,173,0.22); margin: 0 6px; }
+  .stage-3 { background: var(--surface2); border: 1px solid var(--border); }
+  .stage .s-icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+  .stage .s-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+  .stage .s-title { font-size: 0.95rem; font-weight: 600; color: var(--text); font-family: var(--serif); margin-bottom: 8px; }
+  .stage ul { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+  .stage li { font-size: 0.73rem; color: var(--muted); line-height: 1.45; padding-left: 12px; position: relative; }
+  .stage li::before { content: '·'; position: absolute; left: 2px; font-size: 0.9rem; color: var(--blue); line-height: 1.3; }
+  .stage-arrow { font-size: 1.1rem; color: var(--blue); flex-shrink: 0; align-self: center; padding: 0 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">D-Seven × Siplast</span>
+  <span class="topbar-section" id="sectionLabel">Partnership Review · Spring 2026</span>
+</div>
+
+<div class="deck">
+<div id="deck">
+
+  <!-- ══ SLIDE 1: TITLE ══ -->
+  <div class="slide active bg-white" data-index="0" data-section="Partnership Review · Spring 2026">
+    <div class="center-col">
+      <div class="hero-logo">D-Seven</div>
+      <h1>Siplast <em>Partnership Review</em></h1>
+      <div class="divider div-orange"></div>
+      <p class="subtext">McDonald &amp; Wetle — Spring 2026<br>Warranty Strategy · MOP Program · SBS · Single-Ply · Liquid-Applied</p>
+      <div class="hero-badge">
+        <div class="hero-badge-item"><strong>45 min</strong>Today's Session</div>
+        <div class="hb-divider"></div>
+        <div class="hero-badge-item"><strong>35+</strong>Yrs PNW Expertise</div>
+        <div class="hb-divider"></div>
+        <div class="hero-badge-item"><strong>1 Line</strong>Deep Focus: Siplast</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 2: EXISTING SIPLAST WARRANTIES ══ -->
+  <div class="slide bg-white" data-index="1" data-section="Opening — Existing Warranty Review">
+    <div class="center-col">
+      <span class="section-label label-orange">Where We Start</span>
+      <h2>Your Existing Siplast Warranties:<br><em>What's the Plan?</em></h2>
+      <div class="divider div-orange"></div>
+      <table class="warranty-table">
+        <thead>
+          <tr><th>Scenario</th><th>Current Status</th><th>MOP Eligible?</th><th>Recommended Path</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Existing Siplast roof — under active warranty</td>
+            <td><span class="status-pill pill-green">✓ Active</span></td>
+            <td><span class="status-pill pill-blue">Yes — Extend</span></td>
+            <td>MOP overlayment → extend full warranty</td>
+          </tr>
+          <tr>
+            <td>Existing Siplast roof — warranty about to lapse</td>
+            <td><span class="status-pill pill-yellow">⚠ Expiring</span></td>
+            <td><span class="status-pill pill-blue">Yes — Extend</span></td>
+            <td>MOP overlayment → renew &amp; extend full warranty</td>
+          </tr>
+          <tr>
+            <td>Existing Siplast roof — warranty lapsed / expired</td>
+            <td><span class="status-pill pill-red">Lapsed</span></td>
+            <td><span class="status-pill pill-blue">Yes — New</span></td>
+            <td>MOP as recover assembly → new guarantee issued</td>
+          </tr>
+          <tr>
+            <td>Existing roof assembly by others</td>
+            <td><span class="status-pill pill-red">Out of Warranty</span></td>
+            <td><span class="status-pill pill-blue">Yes — Recover</span></td>
+            <td>Recover assembly over existing → new Siplast guarantee</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="subtext" style="margin-top:13px;">Every project in your backlog has a path. Let's talk through what you're carrying — <strong>we'll help identify the right option for each one.</strong></p>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 3: MOP SECTION INTRO ══ -->
+  <div class="slide bg-mop-hero" data-index="2" data-section="Section 01 — MOP Program Overview">
+    <div class="section-hero-content">
+      <span class="section-icon">🔄</span>
+      <span class="section-label label-white">Section 01</span>
+      <h1 class="on-dark">Membrane Overlayment<br><em style="color:rgba(255,255,255,0.85);">Program (MOP)</em></h1>
+      <div class="divider div-white"></div>
+      <p class="subtext on-dark" style="max-width:580px;">Siplast's program that allows building owners of qualified projects to extend an existing guarantee — or obtain a new one — by applying a coating or new membrane directly to the existing roof surface.</p>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 4: MOP QUALIFICATION PROCESS ══ -->
+  <div class="slide bg-blue-tint" data-index="3" data-section="MOP — Qualification Process">
+    <div class="center-col">
+      <span class="section-label label-blue">MOP / How to Qualify</span>
+      <h2>The <em>3-Stage</em> Qualification Process</h2>
+      <div class="divider div-blue"></div>
+      <div class="stage-flow">
+        <div class="stage stage-1">
+          <span class="s-icon">📞</span>
+          <div class="s-num">Stage 1</div>
+          <div class="s-title">Consultation</div>
+          <ul>
+            <li>Customer contact &amp; information gathering</li>
+            <li>Advise on next steps</li>
+            <li>No commitments made at this stage</li>
+          </ul>
+        </div>
+        <div class="stage-arrow">→</div>
+        <div class="stage stage-2">
+          <span class="s-icon">🔍</span>
+          <div class="s-num">Stage 2</div>
+          <div class="s-title">Evaluation</div>
+          <ul>
+            <li>Schedule site visit</li>
+            <li>Perform inspection &amp; test cuts</li>
+            <li>Take photos, submit report to Design Services</li>
+            <li>Review findings with Design Services</li>
+          </ul>
+        </div>
+        <div class="stage-arrow">→</div>
+        <div class="stage stage-3">
+          <span class="s-icon">📋</span>
+          <div class="s-num">Stage 3</div>
+          <div class="s-title">Design Services</div>
+          <ul>
+            <li>Design Services generates the qualification report</li>
+            <li>Reviews findings with Sales</li>
+            <li>Presents recommendation to customer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="moisture-note" style="max-width:860px;">
+        <span style="font-size:1.1rem; flex-shrink:0;">⚠️</span>
+        <p><strong style="color:#8B5E0A;">Moisture Scan Note:</strong> A moisture scan may be required on all membrane overlayments where the existing roof assembly has insulation under the membrane. This is assessed during the Evaluation stage.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 5: MOP OPTIONS 1–3 ══ -->
+  <div class="slide bg-blue-tint" data-index="4" data-section="MOP — Options 1, 2 & 3">
+    <div class="center-col">
+      <span class="section-label label-blue">MOP / Options 1–3</span>
+      <h2>Six Overlayment Options — <em>Which Fits?</em></h2>
+      <div class="divider div-blue"></div>
+      <div class="mop-grid">
+
+        <div class="mop-card" style="border-top:3px solid var(--blue);">
+          <div class="mop-num">Option 1</div>
+          <h3>Cap Sheet Peel</h3>
+          <div class="eligible">Eligible: Paradiene 20/30 w/ cap in hot asphalt</div>
+          <ul>
+            <li>Paradiene 30 cap is peeled off</li>
+            <li>New Paradiene 40 FR, Parafor 30, or 20/30 applied to existing base ply</li>
+            <li>Must be qualified by Siplast Field Services</li>
+            <li>No test cuts required</li>
+          </ul>
+          <div class="caveat">⚠ Field Services rep should be prepared to take test cuts if cap won't peel back.</div>
+        </div>
+
+        <div class="mop-card" style="border-top:3px solid var(--blue-mid);">
+          <div class="mop-num">Option 2</div>
+          <h3>Parasolo Fleece Back (TPX / KEE / PVC)</h3>
+          <div class="eligible">Eligible: Existing modified bitumen or smooth BUR</div>
+          <ul>
+            <li>Parasolo Fleece Back applied in Para Fast PG1 Low Rise Foam</li>
+            <li>Inspected by Field Services or Sales</li>
+            <li>Report &amp; photos submitted to Design Services</li>
+            <li>No test cuts required</li>
+          </ul>
+        </div>
+
+        <div class="mop-card" style="border-top:3px solid var(--gray);">
+          <div class="mop-num">Option 3</div>
+          <h3>Mechanically Attached Paratech</h3>
+          <div class="eligible">Eligible: Existing modified bitumen or smooth BUR</div>
+          <ul>
+            <li>Paratech 180 base fastened through existing roof into deck</li>
+            <li>Paratech cap applied over new base</li>
+            <li>Inspected by Field Services or Sales</li>
+            <li>Report &amp; photos to Design Services</li>
+            <li>No test cuts required</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 6: MOP OPTIONS 4–6 ══ -->
+  <div class="slide bg-blue-tint" data-index="5" data-section="MOP — Options 4, 5 & 6">
+    <div class="center-col">
+      <span class="section-label label-blue">MOP / Options 4–6</span>
+      <h2>Six Overlayment Options — <em>Continued</em></h2>
+      <div class="divider div-blue"></div>
+      <div class="mop-grid">
+
+        <div class="mop-card" style="border-top:3px solid var(--orange);">
+          <div class="mop-num">Option 4</div>
+          <h3>Existing Siplast Roof Overlayment</h3>
+          <div class="eligible">Eligible: Existing Siplast modified bitumen systems</div>
+          <ul>
+            <li>Single ply of Paradiene 40 FR, Parafor 30, or two plies of Paradiene 20/30</li>
+            <li>Torch or cold adhesive applied directly to existing Siplast cap</li>
+            <li>Inspected by Field Services or Sales</li>
+            <li>Test cut required (unless Design Services waives)</li>
+            <li>Test cuts forwarded to R&amp;D in Arkadelphia</li>
+          </ul>
+          <div class="callout orange" style="padding:7px 10px; margin-top:8px;">
+            <p style="font-size:0.69rem; color:var(--orange);">Report &amp; photos must be provided to Design Services.</p>
+          </div>
+        </div>
+
+        <div class="mop-card" style="border-top:3px solid var(--green);">
+          <div class="mop-num">Option 5</div>
+          <h3>Direct Liquid Membrane Application</h3>
+          <div class="eligible">Eligible: Existing Siplast torch or adhesive-applied granule-surfaced modified bitumen</div>
+          <ul>
+            <li>White Parapro or White Paraflex applied directly to existing granule surface</li>
+            <li>Inspected by Field Services or Sales</li>
+            <li>Report &amp; photos to Design Services</li>
+            <li>No test cuts required — if inspection done at min. <strong>80°F and rising</strong></li>
+          </ul>
+        </div>
+
+        <div class="mop-card" style="border-top:3px solid var(--gray);">
+          <div class="mop-num">Option 6</div>
+          <h3>Asphaltic Roof by Others</h3>
+          <div class="eligible">Eligible: Existing modified bitumen or smooth BUR (may require adhesion test)</div>
+          <ul>
+            <li>Paradiene 20 TS &amp; approved Siplast finish ply applied directly to existing roof</li>
+            <li>Inspected by Field Services or Sales</li>
+            <li>Report &amp; photos to Design Services</li>
+            <li>Test cuts required — forwarded to R&amp;D in Arkadelphia</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 7: WARRANTY COVERAGE ELIGIBILITY ══ -->
+  <div class="slide bg-blue-tint" data-index="6" data-section="MOP — Guarantee Coverage Eligibility">
+    <div class="center-col">
+      <span class="section-label label-green">MOP / Guarantee Coverage</span>
+      <h2>What <em>Coverage</em> Can the Owner Expect?</h2>
+      <div class="divider div-blue"></div>
+      <table class="coverage-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>Path</th>
+            <th>MOP Option(s)</th>
+            <th>Coverage Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Out of warranty <em>or</em> roof by others</td>
+            <td>Recover Assembly</td>
+            <td>Options 2, 3, 6</td>
+            <td><span class="yr-badge yr-recover">New Guarantee Issued</span></td>
+          </tr>
+          <tr>
+            <td>Existing Siplast — under or lapsing warranty</td>
+            <td>Overlayment → Extend Full Warranty</td>
+            <td>Options 1, 4</td>
+            <td><span class="yr-badge yr-recover">Whole Assembly Warranted</span></td>
+          </tr>
+          <tr>
+            <td>Modified bitumen overlayment — single layer</td>
+            <td>Options 1 or 4 (single ply)</td>
+            <td>Options 1, 4</td>
+            <td><span class="yr-badge yr-10">+10 Years</span></td>
+          </tr>
+          <tr>
+            <td>Modified bitumen overlayment — two-ply</td>
+            <td>Option 4 (two plies of Paradiene 20/30)</td>
+            <td>Option 4</td>
+            <td><span class="yr-badge yr-20">+20 Years</span></td>
+          </tr>
+          <tr>
+            <td>Parasolo (TPX / KEE / PVC) overlayment</td>
+            <td>Option 2 — Fleece Back in Low Rise Foam</td>
+            <td>Option 2</td>
+            <td><span class="yr-badge yr-20">+20 Years</span></td>
+          </tr>
+          <tr>
+            <td>Parapro or Paraflex liquid membrane</td>
+            <td>Option 5 — direct to granule surface</td>
+            <td>Option 5</td>
+            <td><span class="yr-badge yr-20">+20 Years</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout blue" style="max-width:820px; margin-top:14px;">
+        <span class="ci">💡</span>
+        <div><h3>Selling point for building owners</h3><p>A two-ply overlayment or single-ply solution gets them 20 more years without a full tear-off — and the entire assembly is warranted. That's a compelling story against competitors who only offer recover.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 8: SIPLAST SECTION — SBS PRODUCTS ══ -->
+  <div class="slide bg-hero" data-index="7" data-section="Section 02 — Siplast Product Lines">
+    <div class="section-hero-content">
+      <span class="section-icon">🏗️</span>
+      <span class="section-label label-white">Section 02</span>
+      <h1 class="on-dark">Siplast <em style="color:rgba(255,255,255,0.85);">Product Lines</em></h1>
+      <div class="divider div-white"></div>
+      <p class="subtext on-dark">SBS Modified Bitumen · Single-Ply · Liquid-Applied<br>The right system for every project and budget</p>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 9: SBS SYSTEMS ══ -->
+  <div class="slide bg-blue-tint" data-index="8" data-section="Siplast — SBS Modified Bitumen">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / SBS Modified</span>
+      <h2>The Right <em>SBS System</em> for Every Project</h2>
+      <div class="divider div-blue"></div>
+      <div class="split-row">
+        <div class="text-block blue-top">
+          <h3>🏆 Paradiene 20/30 — Premium</h3>
+          <ul>
+            <li>Best-in-class for complex, high-profile commercial projects</li>
+            <li>Architects and consultants specify by name — strong spec pull</li>
+            <li>Dual-ply SBS with superior flexibility and long-term performance</li>
+            <li>Supports NDL warranties with low callback risk</li>
+            <li>Best pitch: where the owner values quality over lowest bid</li>
+            <li>Also the base system for MOP Options 1 &amp; 4 overlayments</li>
+          </ul>
+        </div>
+        <div class="text-block orange-top">
+          <h3>💡 Paratech — Value Tier</h3>
+          <ul>
+            <li>Economical SBS — keeps you competitive on budget-driven projects</li>
+            <li>Same Siplast quality control and field support</li>
+            <li>Use when owners or GCs are pushing back on price</li>
+            <li>Don't leave this job to competition — close it with Paratech</li>
+            <li>D-Seven can assist with value-engineering conversations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout blue" style="max-width:960px; margin-top:14px;">
+        <span class="ci">🔄</span>
+        <div><h3>MOP Connection</h3><p>Projects installed today with Paradiene 20/30 are the MOP candidates of tomorrow. Helping M&amp;W install right today builds a future pipeline of overlayment and extension opportunities.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 10: RECOVER PROGRAM ══ -->
+  <div class="slide bg-blue-tint" data-index="9" data-section="Siplast — Recover Program">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / Recover</span>
+      <h2>The <em>Recover Program</em> — No Tear-Off Needed</h2>
+      <div class="divider div-blue"></div>
+      <div class="flow">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-label">📋 Evaluate</div><p>Assess existing substrate with D-Seven on-site support</p><div class="sub">Aligns with MOP Stage 2 evaluation</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-label">🔧 Specify</div><p>Siplast recover assembly selected based on existing system type</p><div class="sub">MOP Options 2, 3, or 6 for non-Siplast substrates</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-label">⚡ Install</div><p>Faster schedule, less disruption, lower disposal cost for owner</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-label">🛡️ Warranty</div><p>New Siplast guarantee issued on the completed recover assembly</p></div>
+      </div>
+      <p class="subtext" style="margin-top:14px;">This is a <strong>competitive differentiator</strong> — bring it to building owners when competitors are only quoting full tear-off. D-Seven handles the Design Services submission.</p>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 11: ENCOMPASS ══ -->
+  <div class="slide bg-blue-tint" data-index="10" data-section="Siplast — Encompass Program">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / Encompass</span>
+      <h2>The Future of <em>Encompass</em></h2>
+      <div class="divider div-blue"></div>
+      <div class="split-row">
+        <div class="card blue-top">
+          <h3 style="color:var(--blue); font-family:var(--serif); font-size:1rem;">📈 Where It's Headed</h3>
+          <br>
+          <p>Expanded coverage tying multiple Siplast assemblies under one umbrella warranty. Designed to reward loyalty — contractors who consistently install Siplast get the best terms. Positions M&amp;W as a <strong>preferred installer</strong> to architects and building owners.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--gray);">
+          <h3 style="color:var(--gray); font-family:var(--serif); font-size:1rem;">🤝 What It Means for You</h3>
+          <br>
+          <p>More competitive on complex, multi-system projects. Owner confidence drives smoother spec approvals and fewer substitution battles. The MOP program and Encompass work together — a building owner covered by Encompass is also a prime MOP candidate when renewal time comes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 12: SINGLE PLY ══ -->
+  <div class="slide bg-blue-tint" data-index="11" data-section="Siplast — Single-Ply Systems">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / Single-Ply</span>
+      <h2>Single-Ply: <em>Aggressive</em> HD + Insulation Pricing</h2>
+      <div class="divider div-blue"></div>
+      <div class="triple-row">
+        <div class="card blue-top">
+          <span class="icon">🔵</span>
+          <h3>Parasolo KEE</h3>
+          <p>Superior chemical and heat resistance. Strong on industrial and food/beverage projects. Also a MOP Option 2 candidate — Fleece Back in Low Rise Foam for +20 year coverage.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--blue-mid);">
+          <span class="icon">⚪</span>
+          <h3>Parasolo PVC</h3>
+          <p>Reliable, spec-friendly single-ply. Excellent weld strength and long-term weathering. Architect preferred. MOP Option 2 eligible for qualifying substrates.</p>
+        </div>
+        <div class="card gray-top">
+          <span class="icon">🟤</span>
+          <h3>TPX (TPO)</h3>
+          <p>Competitive TPO for budget-driven projects. Counter Carlisle, JM, and Elevate where price is the primary driver. Also MOP Option 2 eligible.</p>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <span class="price-tag">🧱 Ask Dealers for competitive pricing for High Density Cover Board and Insulation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 13: LIQUID APPLIED ══ -->
+  <div class="slide bg-blue-tint" data-index="12" data-section="Siplast — Liquid-Applied">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / Liquid-Applied</span>
+      <h2>Liquid-Applied: <em>MOP Options &amp; New Work</em></h2>
+      <div class="divider div-blue"></div>
+      <div class="triple-row">
+        <div class="card blue-top">
+          <span class="icon">🧪</span>
+          <h3>Parapro</h3>
+          <p>PMMA liquid-applied membrane. Fast cure, ideal for complex detailing, penetrations, and areas where sheet membrane is difficult. <strong style="color:var(--green);">+20 yr MOP coverage.</strong></p>
+          <div style="margin-top:8px;"><span class="price-tag" style="font-size:0.69rem;">Fast Cure · Cold Weather</span></div>
+        </div>
+        <div class="card" style="border-top:3px solid var(--blue-mid);">
+          <span class="icon">🌊</span>
+          <h3>Paraflex (White)</h3>
+          <p>Cold-applied liquid for vertical and horizontal surfaces. MOP Option 5: applied directly to existing granule-surfaced Siplast roofs at 80°F+. <strong style="color:var(--green);">+20 yr MOP coverage.</strong></p>
+          <div style="margin-top:8px;"><span class="price-tag" style="font-size:0.69rem;">Seamless · VOC Friendly</span></div>
+        </div>
+        <div class="card gray-top">
+          <span class="icon">🔥</span>
+          <h3>Terapro · Terapro VTS · Terapro PUR</h3>
+          <p>Not every parking garage or pedestrian space needs the same durability. Siplast's full Terapro deck coating portfolio provides a comprehensive solution — allowing hybrid systems and tailored applications to match the exact demands of each project.</p>
+          <div style="margin-top:8px;"><span class="price-tag" style="font-size:0.69rem;">UV-Stable · Walkable/Drivable Waterproofing</span></div>
+        </div>
+      </div>
+      <p class="subtext" style="margin-top:12px;"><strong>Liquid-applied is growing</strong> — and it's both a new-work opportunity and a MOP pathway. D-Seven provides full application training and project support.</p>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 14: NOTION BID LIST ══ -->
+  <div class="slide bg-blue-tint" data-index="13" data-section="Siplast — Notion Bid List">
+    <div class="center-col">
+      <span class="section-label label-blue">Siplast / Bid Opportunities</span>
+      <h2><em>Notion Bid List</em> — Your Early Look</h2>
+      <div class="divider div-blue"></div>
+      <div class="list-rows">
+        <div class="list-row"><span class="ico">📌</span><div class="body"><h3>Live Bid Opportunities</h3><p>D-Seven maintains an active Notion page tracking upcoming projects with Siplast specs in Oregon &amp; SW Washington — including MOP-eligible projects.</p></div></div>
+        <div class="list-row"><span class="ico">🔔</span><div class="body"><h3>Early Project Alerts</h3><p>Projects posted as specs are written — you're positioned before bid day, not scrambling at the last minute.</p></div></div>
+        <div class="list-row"><span class="ico">🤝</span><div class="body"><h3>Collaborative Access</h3><p>M&amp;W gets direct access. We work together on pricing strategy, submittals, MOP eligibility questions, and assembly letters for any listed project.</p></div></div>
+      </div>
+      <div class="callout blue" style="max-width:720px; margin-top:16px;">
+        <span class="ci">📋</span>
+        <div><h3>Ask Scott for your Notion access link today</h3><p>See what's specced — and what's MOP-eligible — before competitors know it's out to bid.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 15: CLOSE ══ -->
+  <div class="slide bg-white" data-index="14" data-section="Next Steps">
+    <div class="cta-box">
+      <span class="section-label label-white" style="margin-bottom:14px;">Next Steps</span>
+      <h2 class="on-dark" style="font-size:clamp(1.5rem,2.4vw,2.1rem);">Let's Build Something Together</h2>
+      <div class="divider div-white"></div>
+      <div class="cta-triple">
+        <div class="cta-stat"><span class="cta-num">🛡️</span><span class="cta-lbl">Review your Siplast warranty backlog</span></div>
+        <div class="cta-stat"><span class="cta-num">🔄</span><span class="cta-lbl">Identify your first MOP consultation</span></div>
+        <div class="cta-stat"><span class="cta-num">📋</span><span class="cta-lbl">Get Notion bid list access</span></div>
+      </div>
+      <p style="margin-top:16px; font-size:0.86rem; color:rgba(255,255,255,0.78); line-height:1.6;">D-Seven's job is to make <strong style="color:#fff;">McDonald &amp; Wetle more competitive on every Siplast project</strong> — through spec support, MOP qualification, early bid intelligence, and aggressive material pricing.</p>
+      <p style="margin-top:10px; font-size:0.82rem; color:rgba(255,255,255,0.55); font-family:var(--serif); font-style:italic;">Scott Huff · D-Seven</p>
+    </div>
+  </div>
+
+</div><!-- #deck -->
+</div><!-- .deck -->
+
+<div class="progress" id="progress"></div>
+<div class="slide-num" id="slideNum">1 / 15</div>
+
+<script>
+  const slides = document.querySelectorAll('#deck .slide');
+  const progress = document.getElementById('progress');
+  const slideNum = document.getElementById('slideNum');
+  const sectionLabel = document.getElementById('sectionLabel');
+  let current = 0, animating = false;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    progress.appendChild(dot);
+  });
+
+  function goTo(i) {
+    if (animating || i === current || i < 0 || i >= slides.length) return;
+    animating = true;
+    slides[current].classList.add('exit');
+    slides[current].classList.remove('active');
+    setTimeout(() => {
+      slides[current].classList.remove('exit');
+      current = i;
+      slides[current].classList.add('active');
+      document.querySelectorAll('.progress-dot').forEach((d, j) => d.classList.toggle('active', j === current));
+      slideNum.textContent = (current + 1) + ' / ' + slides.length;
+      sectionLabel.textContent = slides[current].dataset.section || '';
+      setTimeout(() => { animating = false; }, 480);
+    }, 180);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  document.getElementById('deck').addEventListener('click', e => {
+    if (e.target.closest('.progress-dot')) return;
+    if (e.detail === 2) {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+      return;
+    }
+    goTo(current + 1);
+  });
+
+  let ct;
+  document.addEventListener('mousemove', () => {
+    document.body.classList.add('cursor-visible');
+    clearTimeout(ct);
+    ct = setTimeout(() => document.body.classList.remove('cursor-visible'), 2500);
+  });
+
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+  });
+</script>
+</body>
+</html>
